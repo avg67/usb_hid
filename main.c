@@ -51,7 +51,7 @@ int main(void)
     bflb_gpio_init(gpio, GPIO_PIN_17, GPIO_INPUT | GPIO_PULLUP | GPIO_SMT_EN | GPIO_DRV_0);
 #endif
 
-    // GPIO16 is always occupied by UART1 TX
+    // GPIO16 is a free GPIO initialized high
     bflb_gpio_init(gpio, GPIO_PIN_16, GPIO_OUTPUT | GPIO_PULLUP | GPIO_SMT_EN | GPIO_DRV_0);
     bflb_gpio_set(gpio, GPIO_PIN_16);
 #else

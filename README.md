@@ -1,10 +1,12 @@
 ## Pinbelegung für Ser-Key:
 
-Ser_Key_TxD an IO16
+Ser_Key_TxD an IO14
 
 Standardmäßig werden GPIO10-GPIO15 und GPIO17 als Eingänge mit Pull-Up
 konfiguriert. Damit können sie nicht schweben. Mit `M0S_INIT_EXTRA_GPIO_PINS` in `usb_config.h`
-können die früheren GPIO-Ausgänge aktiviert werden. GPIO16 und die onboard LEDs
+können die früheren GPIO-Ausgänge aktiviert werden. IO14 wird dabei kurzzeitig
+als normaler Ausgang initialisiert und anschließend für UART1 TxD konfiguriert.
+GPIO16 und die onboard LEDs
 bleiben unverändert.
 
 ## Voraussetzungen
@@ -132,7 +134,7 @@ in `flash_prog_cfg.ini` schreibt die Firmware an Adresse `0x000000`.
 ### Windows
 
 Zum Flashen ohne lokale Build-Umgebung kann die fertige Datei
-[`usbhost_bl616.bin`](https://github.com/avg67/usb_hid/releases/tag/v1.0.0)
+[`usbhost_bl616.bin`](https://github.com/avg67/usb_hid/releases/tag/v1.0.1)
 aus dem GitHub-Release heruntergeladen werden. Sie ist für den BL616/M0S Dock
 und wird ab Adresse `0x000000` geschrieben.
 

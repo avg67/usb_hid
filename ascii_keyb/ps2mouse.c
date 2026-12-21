@@ -36,9 +36,9 @@
    GPIO_PIN_11 out        PS/2 keyboard data   (KBD-Data)
    GPIO_PIN_12 out        PS/2 mouse clock     (Mouse-Clk)
    GPIO_PIN_13 out        PS/2 mouse data      (Mouse-Data)
-   GPIO_PIN_14 out        free (initialized as output, high)
+   GPIO_PIN_14 out        UART1 TxD -> Ser-Key TxD (ASCII keyboard output)
    GPIO_PIN_15 out        free (initialized as output, high)
-   GPIO_PIN_16 out        UART1 TxD -> Ser-Key TxD (ASCII keyboard output)
+   GPIO_PIN_16 out        free (initialized as output, high)
    GPIO_PIN_17 in         UART1 RxD
    GPIO_PIN_27 out        on-board LED 1 (low active): NumLock / USB device
    GPIO_PIN_28 out        on-board LED 2 (low active)

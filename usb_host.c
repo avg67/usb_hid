@@ -698,7 +698,7 @@ static void ps2_kbd_thread(void *argument)
   uintptr_t received_val;
   printf("ps2_kbd_thread started\r\n");
    
-   bflb_gpio_uart_init(gpio, GPIO_PIN_16, GPIO_UART_FUNC_UART1_TX);
+   bflb_gpio_uart_init(gpio, GPIO_PIN_14, GPIO_UART_FUNC_UART1_TX);
 #ifdef M0S_INIT_EXTRA_GPIO_PINS
    bflb_gpio_uart_init(gpio, GPIO_PIN_17, GPIO_UART_FUNC_UART1_RX);
 #endif
