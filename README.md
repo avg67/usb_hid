@@ -128,3 +128,39 @@ sudo usermod -aG dialout "$USER"
 
 Danach muss die Sitzung ab- und wieder angemeldet werden. Die Flash-Konfiguration
 in `flash_prog_cfg.ini` schreibt die Firmware an Adresse `0x000000`.
+
+### Windows
+
+Zum Flashen ohne lokale Build-Umgebung kann die fertige Datei
+[`usbhost_bl616.bin`](https://github.com/avg67/usb_hid/releases/tag/v1.0.0)
+aus dem GitHub-Release heruntergeladen werden. Sie ist für den BL616/M0S Dock
+und wird ab Adresse `0x000000` geschrieben.
+
+Mit Bouffalo Flash Cube:
+
+1. M0S Dock per USB anschließen und den COM-Port im Windows-Geräte-Manager
+   nachsehen.
+2. Bouffalo Flash Cube aus dem
+   [Bouffalo SDK](https://github.com/bouffalolab/bouffalo_sdk/tree/master/tools/bflb_tools/bouffalo_flash_cube)
+   starten.
+3. Chip **BL616**, den COM-Port und `usbhost_bl616.bin` auswählen.
+4. Vor dem Flashen die **BOOT-Taste gedrückt halten** und das Board einschalten
+   oder zurücksetzen, damit der BL616 in den Boot-/Download-Modus startet.
+   Ohne BOOT-Taste im Boot-Modus kann das Flash-Tool die Firmware nicht
+   übertragen. Sobald das Flash-Tool verbunden ist, kann die Taste losgelassen
+   werden.
+5. Flash-Adresse `0x000000` einstellen und den Flash-Vorgang starten.
+
+Alternativ kann der SDK-Kommandozeilen-Flasher in einer Windows-Umgebung mit
+GNU Make verwendet werden:
+
+```bat
+make flash CHIP=bl616 BOARD=bl616dk COMX=COM5 BAUDRATE=921600
+```
+
+`COM5` durch den eigenen COM-Port ersetzen. Für diesen Weg müssen `BL_SDK_BASE`
+in der `Makefile` auf den SDK-Installationspfad zeigen und die Windows-Tools des
+SDK verfügbar sein. Auch hier muss die BOOT-Taste beim Einschalten/Reset
+gedrückt sein, damit der BL616 in den Boot-/Download-Modus gelangt. Der
+Kommandozeilen-Flasher verwendet `flash_prog_cfg.ini`, die die Firmware ab
+Adresse `0x000000` programmiert.
