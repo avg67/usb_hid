@@ -9,6 +9,7 @@
 #include <semphr.h>
 #include "hid_sync_led_control.h"
 #include "ps2keyboard.h"
+#include "usb_config.h"
 
 #define MAX_REPORT_SIZE 8
 
@@ -698,7 +699,9 @@ static void ps2_kbd_thread(void *argument)
   printf("ps2_kbd_thread started\r\n");
    
    bflb_gpio_uart_init(gpio, GPIO_PIN_16, GPIO_UART_FUNC_UART1_TX);
+#ifdef M0S_INIT_EXTRA_GPIO_PINS
    bflb_gpio_uart_init(gpio, GPIO_PIN_17, GPIO_UART_FUNC_UART1_RX);
+#endif
 
    struct bflb_uart_config_s cfg = {0};
     //cfg.baudrate = 2000000;

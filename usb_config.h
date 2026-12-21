@@ -13,6 +13,11 @@
 #define CONFIG_USB_EHCI_HCCR_OFFSET     (0x0)
 #define M0S_DOCK
 
+// Disabled by default: GPIO10-GPIO15 and GPIO17 are inputs with pull-up.
+// Enable this define to activate the previous GPIO initialization for them.
+// GPIO16 and the onboard LEDs remain unchanged.
+// #define M0S_INIT_EXTRA_GPIO_PINS
+
 /* ================ USB common Configuration ================ */
 
 #define CONFIG_USB_PRINTF(...) printf(__VA_ARGS__)
